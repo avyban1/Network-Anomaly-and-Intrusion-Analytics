@@ -1,38 +1,38 @@
 {
-  "source": "SYNTHETIC demo data (generated)",
-  "synthetic": true,
+  "source": "sample_flows_raw.xlsx",
+  "synthetic": false,
   "cleaning": {
-    "rows_in": 19996,
+    "rows_in": 600,
     "profile": "cic",
     "duration_unit": "us",
     "missing_pct_before": {
-      "source_ip": 1.2,
+      "source_ip": 1.33,
       "destination_port": 0.0,
-      "timestamp": 1.0,
-      "flow_duration": 1.29,
+      "timestamp": 0.83,
+      "flow_duration": 0.83,
       "total_fwd_packets": 0.0,
       "total_backward_packets": 0.0,
-      "total_length_of_fwd_packets": 3.48,
+      "total_length_of_fwd_packets": 2.83,
       "total_length_of_bwd_packets": 0.0,
       "label": 0.0
     },
-    "non_numeric_values_set_missing": 141,
-    "infinite_values_set_missing": 197,
-    "invalid_ports": 100,
-    "negative_durations": 159,
-    "zero_fwd_packet_flows_kept": 59,
-    "rows_dropped_missing_key_fields": 846,
-    "duplicates_removed": 764,
+    "non_numeric_values_set_missing": 1,
+    "infinite_values_set_missing": 7,
+    "invalid_ports": 2,
+    "negative_durations": 6,
+    "zero_fwd_packet_flows_kept": 1,
+    "rows_dropped_missing_key_fields": 21,
+    "duplicates_removed": 2,
     "unparseable_timestamps": 0,
-    "rows_out": 18386,
+    "rows_out": 577,
     "missing_pct_after": {
-      "source_ip": 1.2,
+      "source_ip": 1.21,
       "destination_port": 0.0,
-      "timestamp": 0.98,
+      "timestamp": 0.87,
       "flow_duration": 0.0,
       "total_fwd_packets": 0.0,
       "total_backward_packets": 0.0,
-      "total_length_of_fwd_packets": 3.48,
+      "total_length_of_fwd_packets": 2.95,
       "total_length_of_bwd_packets": 0.0,
       "label": 0.0,
       "label_clean": 0.0,
@@ -41,35 +41,35 @@
   },
   "evaluation": {
     "has_labels": true,
-    "tp": 3085,
-    "fp": 14,
-    "fn": 3,
-    "tn": 15284,
-    "precision": 0.9955,
-    "recall": 0.999,
-    "f1": 0.9972,
-    "false_positive_rate": 0.0009,
-    "flows_evaluated": 18386,
+    "tp": 50,
+    "fp": 0,
+    "fn": 43,
+    "tn": 484,
+    "precision": 1.0,
+    "recall": 0.5376,
+    "f1": 0.6993,
+    "false_positive_rate": 0.0,
+    "flows_evaluated": 577,
     "background_flows_excluded": 0,
     "background_flagged_pct": null,
     "per_label": [
       {
         "label_clean": "benign",
-        "flows": 15298,
-        "flagged": 14,
-        "flagged_pct": 0.1
+        "flows": 484,
+        "flagged": 0,
+        "flagged_pct": 0.0
       },
       {
         "label_clean": "dos",
-        "flows": 1855,
-        "flagged": 1854,
-        "flagged_pct": 99.9
+        "flows": 53,
+        "flagged": 50,
+        "flagged_pct": 94.3
       },
       {
         "label_clean": "portscan",
-        "flows": 1233,
-        "flagged": 1231,
-        "flagged_pct": 99.8
+        "flows": 40,
+        "flagged": 0,
+        "flagged_pct": 0.0
       }
     ]
   },
@@ -80,139 +80,139 @@
     "IQR_K": 1.5,
     "MIN_RULES_FOR_ALERT": 2
   },
-  "flows": 18386,
-  "flagged": 3099,
+  "flows": 577,
+  "flagged": 50,
   "top_hosts": [
     {
-      "source_ip": "10.77.7.1",
-      "flows": 369,
-      "suspicious_flows": 369,
-      "distinct_ports": 1,
-      "avg_rules_triggered": 2.96,
-      "suspicious_share_pct": 100.0
-    },
-    {
-      "source_ip": "10.77.7.3",
-      "flows": 365,
-      "suspicious_flows": 365,
-      "distinct_ports": 1,
-      "avg_rules_triggered": 2.98,
-      "suspicious_share_pct": 100.0
-    },
-    {
       "source_ip": "10.77.7.2",
-      "flows": 364,
-      "suspicious_flows": 364,
+      "flows": 12,
+      "suspicious_flows": 12,
       "distinct_ports": 1,
-      "avg_rules_triggered": 2.94,
+      "avg_rules_triggered": 2.0,
       "suspicious_share_pct": 100.0
-    },
-    {
-      "source_ip": "10.77.7.5",
-      "flows": 362,
-      "suspicious_flows": 361,
-      "distinct_ports": 1,
-      "avg_rules_triggered": 2.94,
-      "suspicious_share_pct": 99.7
     },
     {
       "source_ip": "10.77.7.4",
-      "flows": 358,
-      "suspicious_flows": 358,
+      "flows": 11,
+      "suspicious_flows": 11,
       "distinct_ports": 1,
-      "avg_rules_triggered": 2.96,
+      "avg_rules_triggered": 2.0,
       "suspicious_share_pct": 100.0
     },
     {
-      "source_ip": "10.66.6.4",
-      "flows": 157,
-      "suspicious_flows": 157,
-      "distinct_ports": 157,
-      "avg_rules_triggered": 2.97,
-      "suspicious_share_pct": 100.0
+      "source_ip": "10.77.7.1",
+      "flows": 12,
+      "suspicious_flows": 11,
+      "distinct_ports": 1,
+      "avg_rules_triggered": 1.92,
+      "suspicious_share_pct": 91.7
     },
     {
-      "source_ip": "10.66.6.8",
-      "flows": 157,
-      "suspicious_flows": 157,
-      "distinct_ports": 157,
-      "avg_rules_triggered": 2.97,
-      "suspicious_share_pct": 100.0
+      "source_ip": "10.77.7.5",
+      "flows": 11,
+      "suspicious_flows": 9,
+      "distinct_ports": 1,
+      "avg_rules_triggered": 1.82,
+      "suspicious_share_pct": 81.8
     },
     {
-      "source_ip": "10.66.6.7",
-      "flows": 154,
-      "suspicious_flows": 154,
-      "distinct_ports": 154,
-      "avg_rules_triggered": 2.95,
-      "suspicious_share_pct": 100.0
-    },
-    {
-      "source_ip": "10.66.6.6",
-      "flows": 153,
-      "suspicious_flows": 153,
-      "distinct_ports": 153,
-      "avg_rules_triggered": 2.95,
+      "source_ip": "10.77.7.3",
+      "flows": 7,
+      "suspicious_flows": 7,
+      "distinct_ports": 1,
+      "avg_rules_triggered": 2.0,
       "suspicious_share_pct": 100.0
     },
     {
       "source_ip": "10.66.6.1",
-      "flows": 152,
-      "suspicious_flows": 152,
-      "distinct_ports": 152,
-      "avg_rules_triggered": 2.91,
-      "suspicious_share_pct": 100.0
+      "flows": 5,
+      "suspicious_flows": 0,
+      "distinct_ports": 5,
+      "avg_rules_triggered": 1.0,
+      "suspicious_share_pct": 0.0
+    },
+    {
+      "source_ip": "10.66.6.2",
+      "flows": 6,
+      "suspicious_flows": 0,
+      "distinct_ports": 6,
+      "avg_rules_triggered": 1.0,
+      "suspicious_share_pct": 0.0
+    },
+    {
+      "source_ip": "10.66.6.3",
+      "flows": 6,
+      "suspicious_flows": 0,
+      "distinct_ports": 6,
+      "avg_rules_triggered": 1.0,
+      "suspicious_share_pct": 0.0
+    },
+    {
+      "source_ip": "10.66.6.4",
+      "flows": 6,
+      "suspicious_flows": 0,
+      "distinct_ports": 6,
+      "avg_rules_triggered": 0.83,
+      "suspicious_share_pct": 0.0
+    },
+    {
+      "source_ip": "10.66.6.5",
+      "flows": 3,
+      "suspicious_flows": 0,
+      "distinct_ports": 3,
+      "avg_rules_triggered": 1.0,
+      "suspicious_share_pct": 0.0
     }
   ],
   "top_ports": [
     {
       "port": 80,
-      "flows": 6102,
-      "flagged": 1860
+      "flows": 182,
+      "flagged": 50
     },
     {
       "port": 443,
-      "flows": 5132,
-      "flagged": 4
+      "flows": 161,
+      "flagged": 0
     },
     {
       "port": 53,
-      "flows": 2270,
-      "flagged": 3
+      "flows": 94,
+      "flagged": 0
     },
     {
       "port": 22,
-      "flows": 981,
-      "flagged": 1
-    },
-    {
-      "port": 8080,
-      "flows": 790,
-      "flagged": 2
+      "flows": 24,
+      "flagged": 0
     },
     {
       "port": 25,
-      "flows": 654,
-      "flagged": 2
+      "flows": 23,
+      "flagged": 0
+    },
+    {
+      "port": 8080,
+      "flows": 19,
+      "flagged": 0
     },
     {
       "port": 3389,
-      "flows": 621,
+      "flows": 19,
       "flagged": 0
     },
     {
       "port": 445,
-      "flows": 607,
+      "flows": 16,
       "flagged": 0
     }
   ],
   "rules_fired": {
-    "outlier_packets_per_sec": 1850,
-    "outlier_bytes_per_packet": 111,
-    "outlier_total_bytes": 2994,
-    "rare_port": 1229,
-    "port_scan": 1212,
-    "burst": 1803
+    "outlier_packets_per_sec": 53,
+    "outlier_bytes_per_packet": 3,
+    "outlier_total_bytes": 89,
+    "rare_port": 0,
+    "port_scan": 0,
+    "burst": 0
   },
-  "runtime_seconds": 3.3
+  "runtime_seconds": 2.2
 }

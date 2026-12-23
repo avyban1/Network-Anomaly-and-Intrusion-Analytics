@@ -2,34 +2,30 @@
 
 # Insight memo: Network Anomaly and Intrusion Analytics
 
-> **Demo results on SYNTHETIC data.** The numbers below come from generated traffic with an
-> injected port scan and burst, so detection looks near-perfect. Re-run on a real dataset
-> (see README) and review the results before sharing them.
-
-**Data source:** SYNTHETIC demo data (generated)  
+**Data source:** sample_flows_raw.xlsx  
 **Dataset profile:** cic  
-**Rows analyzed:** 18,386 (from 19,996 raw rows)
+**Rows analyzed:** 577 (from 600 raw rows)
 
 ## 1. Headline findings
 
-- **3,099 of 18,386 flows (16.9%) were flagged** as suspicious (at least 2 rules triggered). These are leads for review, not proof of attacks.
-- **Most suspicious sources:** `10.77.7.1` (369 flagged flows, 1 distinct ports); `10.77.7.3` (365 flagged flows, 1 distinct ports); `10.77.7.2` (364 flagged flows, 1 distinct ports); `10.77.7.5` (361 flagged flows, 1 distinct ports); `10.77.7.4` (358 flagged flows, 1 distinct ports).
-- **Rules that fired most among flagged flows:** `outlier_total_bytes` (2,993), `outlier_packets_per_sec` (1,849), `burst` (1,803), `rare_port` (1,227), `port_scan` (1,212).
-- **Against dataset labels:** precision 0.9955, recall 0.999, false-positive rate 0.0009 (18,386 labeled flows evaluated).
+- **50 of 577 flows (8.7%) were flagged** as suspicious (at least 2 rules triggered). These are leads for review, not proof of attacks.
+- **Most suspicious sources:** `10.77.7.2` (12 flagged flows, 1 distinct ports); `10.77.7.4` (11 flagged flows, 1 distinct ports); `10.77.7.1` (11 flagged flows, 1 distinct ports); `10.77.7.5` (9 flagged flows, 1 distinct ports); `10.77.7.3` (7 flagged flows, 1 distinct ports).
+- **Rules that fired most among flagged flows:** `outlier_packets_per_sec` (50), `outlier_total_bytes` (50).
+- **Against dataset labels:** precision 1.0, recall 0.5376, false-positive rate 0.0 (577 labeled flows evaluated).
 
 ## 2. Data quality (what cleaning changed)
 
 | Check | Count |
 |---|---|
-| Raw rows | 19,996 |
-| Exact duplicates removed | 764 |
-| Rows dropped (missing key fields) | 846 |
-| Non-numeric values set to missing | 141 |
-| Infinite values set to missing | 197 |
-| Invalid ports (outside 0-65535) | 100 |
-| Negative durations | 159 |
+| Raw rows | 600 |
+| Exact duplicates removed | 2 |
+| Rows dropped (missing key fields) | 21 |
+| Non-numeric values set to missing | 1 |
+| Infinite values set to missing | 7 |
+| Invalid ports (outside 0-65535) | 2 |
+| Negative durations | 6 |
 | Unparseable timestamps | 0 |
-| **Clean rows** | **18,386** |
+| **Clean rows** | **577** |
 
 ## 3. Evidence (charts)
 
@@ -43,9 +39,9 @@
 
 | Label | Flows | Flagged | Flagged % |
 |---|---|---|---|
-| benign | 15,298 | 14 | 0.1% |
-| dos | 1,855 | 1,854 | 99.9% |
-| portscan | 1,233 | 1,231 | 99.8% |
+| benign | 484 | 0 | 0.0% |
+| dos | 53 | 50 | 94.3% |
+| portscan | 40 | 0 | 0.0% |
 
 ## 5. Caveats and limitations
 

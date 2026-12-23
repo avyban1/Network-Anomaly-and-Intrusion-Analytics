@@ -1,7 +1,7 @@
 """End-to-end workflow: load -> profile -> clean -> features -> detect -> evaluate -> charts -> memo.
 
 Demo (synthetic data, no download):   python -m src.pipeline
-Real data:                            python -m src.pipeline --input data/raw/YOUR_FILE.csv --nrows 100000
+Real data:                            python -m src.pipeline --input data/raw/YOUR_FILE.xlsx --nrows 100000
 """
 import argparse
 import json
@@ -98,7 +98,7 @@ def run(input_path=None, nrows=None, synthetic_rows=20000, seed=7, quiet=False) 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--input", help="path to a flow CSV/.binetflow (omit for synthetic demo data)")
+    ap.add_argument("--input", help="path to a flow CSV/.binetflow/.xlsx (omit for synthetic demo data)")
     ap.add_argument("--nrows", type=int, default=100000, help="max rows to load (default 100000)")
     ap.add_argument("--synthetic-rows", type=int, default=20000, help="rows of demo data when no --input")
     ap.add_argument("--seed", type=int, default=7, help="random seed for demo data")

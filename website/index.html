@@ -39,7 +39,7 @@
   </section>
 
   <section class="section" id="run"><div class="section-head"><div><div class="kicker">03 / Run the workflow</div><h2>Clean and analyze the demo data</h2></div><p>The demo creates synthetic flows with known data-quality issues, an injected port scan and a traffic burst. It does not use live network traffic.</p></div>
-    <div class="card runbox"><div><h3>Run the actual Python pipeline</h3><p>Results below are read from the files the pipeline writes to <code>reports/</code> and <code>docs/</code>.</p><div id="status" class="status" aria-live="polite">Start the local dashboard server to enable analysis.</div></div><div class="actions"><button class="btn primary" data-run>Data Cleaning · Run pipeline</button><a class="btn" href="#results">View latest results</a></div></div>
+    <div class="card runbox"><div><h3>Clean the included raw spreadsheet</h3><p>The pipeline reads the 600-row Excel workbook <code>data/sample/sample_flows_raw.xlsx</code> directly.</p><div id="status" class="status" aria-live="polite">Start the local dashboard server, then run the cleaning step.</div></div><div class="actions"><a class="btn" href="/data/sample/sample_flows_raw.xlsx" download>Download raw Excel file</a><button class="btn primary" data-run>Data Cleaning · Clean this file</button></div></div>
   </section>
 
   <section class="section hidden" id="results"><div class="section-head"><div><div class="kicker">04 / Run results</div><h2>What the pipeline found</h2></div><p id="run-source">Results from the latest local run.</p></div>
@@ -48,6 +48,7 @@
       <article class="card panel"><h3>Cleaning report</h3><p class="caption">Input rows, changes made and rows kept.</p><div class="ledger" id="cleaning"></div></article>
       <article class="card panel"><h3>Rule settings</h3><p class="caption">Thresholds used by this run, from <code>src/config.py</code>.</p><div class="ledger" id="thresholds"></div></article>
     </div>
+    <div class="result-grid" style="margin-top:14px"><article class="card panel"><h3>Uncleaned spreadsheet preview</h3><p class="caption">First 30 rows from the source file, before processing.</p><div class="table-wrap" id="raw-table"></div></article><article class="card panel"><h3>Cleaned spreadsheet preview</h3><p class="caption">First 30 rows after cleaning and feature generation.</p><div class="table-wrap" id="clean-table"></div></article></div>
   </section>
 
   <section class="section hidden" id="plots-section"><div class="section-head"><div><div class="kicker">05 / Visual evidence</div><h2>Charts from this run</h2></div><p>Plots are generated from the cleaned flows and detection results.</p></div><div class="plots" id="plots"></div></section>
@@ -82,6 +83,10 @@
     document.getElementById('plots').innerHTML=plotSpecs.map(p=>'<article class="card panel"><h3>'+esc(p[1])+'</h3><p class="caption">'+esc(p[2])+'</p><img class="plot" loading="lazy" src="/reports/figures/'+p[0]+'?run='+Date.now()+'" alt="'+esc(p[1])+' chart"></article>').join('');
     document.getElementById('hosts-table').innerHTML=table([{key:'source_ip',label:'Source'},{key:'flows',label:'Flows'},{key:'suspicious_flows',label:'Flagged'},{key:'distinct_ports',label:'Ports'},{key:'suspicious_share_pct',label:'Flagged %',render:v=>esc(v)+'%'}],d.top_hosts||[]);
     document.getElementById('ports-table').innerHTML=table([{key:'port',label:'Port'},{key:'flows',label:'Flows'},{key:'flagged',label:'Flagged'}],d.top_ports||[]);
+    const rawCols=[[' Source IP','Source IP'],[' Destination Port','Destination port'],[' Timestamp','Timestamp'],[' Flow Duration','Duration'],[' Total Fwd Packets','Forward packets'],[' Total Backward Packets','Backward packets'],[' Label','Label']];
+    const previewCols=[['source_ip','Source IP'],['destination_port','Destination port'],['timestamp','Timestamp'],['flow_duration','Duration'],['total_packets','Packets'],['total_bytes','Bytes'],['label','Label'],['is_suspicious','Flagged']];
+    document.getElementById('raw-table').innerHTML=table(rawCols.map(c=>({key:c[0],label:c[1]})),d.raw_preview||[]);
+    document.getElementById('clean-table').innerHTML=table(previewCols.map(c=>({key:c[0],label:c[1]})),d.clean_preview||[]);
     document.getElementById('alerts-table').innerHTML=table([{key:'source_ip',label:'Source'},{key:'destination_port',label:'Destination port'},{key:'timestamp',label:'Time'},{key:'rules_triggered',label:'Rules'},{key:'reasons',label:'Reasons',render:v=>'<span class="tag">'+esc(v)+'</span>'}],d.top_alerts||[]);
     document.getElementById('dictionary').innerHTML=(d.dictionary||[]).map(x=>'<details><summary><code>'+esc(x.column)+'</code> · '+esc(x.dtype)+'</summary><p>'+esc(x.description)+' · missing '+esc(x.missing_pct)+'% · unique '+esc(x.unique)+(x.min!==''&&x.min!=null?' · range '+esc(x.min)+' to '+esc(x.max):'')+'</p></details>').join('');
     document.getElementById('evaluation').innerHTML=e.has_labels?'<div class="score-list">'+[['Flows evaluated',Number(e.flows_evaluated).toLocaleString()],['True positives',e.tp],['False positives',e.fp],['False negatives',e.fn],['True negatives',e.tn],['F1 score',Number(e.f1).toFixed(4)],['Background excluded',e.background_flows_excluded]].map(x=>'<span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span>').join('')+'</div>':'<p class="source">No usable labels were found. Review a sample of flagged flows manually.</p>';
@@ -90,7 +95,6 @@
   }
   async function run(){runButtons.forEach(b=>b.disabled=true);status.className='status';status.textContent='Running data cleaning, feature building, detection and report generation…';try{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const d=await r.json();if(!r.ok)throw new Error(d.error||'The pipeline could not run.');render(d);status.textContent='Done. The page now shows results from this run.';document.getElementById('results').scrollIntoView({behavior:'smooth'});}catch(err){status.className='status error';status.textContent=err.message+' Start the server with: python website/server.py';}finally{runButtons.forEach(b=>b.disabled=false);}}
   runButtons.forEach(b=>b.addEventListener('click',run));
-  fetch('/api/results').then(r=>r.ok?r.json():null).then(d=>{if(d){render(d);status.textContent='Showing the latest saved run. Run again to refresh it.';}}).catch(()=>{});
 })();
 </script>
 </body>

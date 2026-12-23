@@ -12,6 +12,17 @@ sys.path.insert(0, str(ROOT))
 from src.pipeline import run
 
 RUN_LOCK = threading.Lock()
+RAW_SAMPLE = ROOT / "data" / "sample" / "sample_flows_raw.xlsx"
+
+
+def preview_rows(path, count=30):
+    import pandas as pd
+
+    if path.suffix.lower() == ".xlsx":
+        frame = pd.read_excel(path, engine="openpyxl").head(count)
+    else:
+        frame = pd.read_csv(path, nrows=count, low_memory=False)
+    return frame.fillna("").to_dict(orient="records")
 
 
 def current_results():
@@ -33,6 +44,9 @@ def current_results():
         if alerts_path.exists()
         else []
     )
+    summary["raw_preview"] = preview_rows(RAW_SAMPLE) if RAW_SAMPLE.exists() else []
+    clean_path = ROOT / "data" / "processed" / "clean_flows.csv"
+    summary["clean_preview"] = preview_rows(clean_path) if clean_path.exists() else []
     return summary
 
 
@@ -58,7 +72,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             self.send_json(409, {"error": "A pipeline run is already in progress."})
             return
         try:
-            run(quiet=True)
+            run(input_path=str(RAW_SAMPLE), nrows=None, quiet=True)
             data = current_results()
             if data is None:
                 raise RuntimeError("The pipeline finished without writing a run summary.")
