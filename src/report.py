@@ -15,7 +15,7 @@ def build_memo(summary: dict, df: pd.DataFrame, hosts: pd.DataFrame) -> str:
     if summary["synthetic"]:
         L += ["> **Demo results on SYNTHETIC data.** The numbers below come from generated traffic with an",
               "> injected port scan and burst, so detection looks near-perfect. Re-run on a real dataset",
-              "> (see README) and re-read every line before sharing.", ""]
+              "> (see README) and review the results before sharing them.", ""]
     L += [f"**Data source:** {summary['source']}  ", f"**Dataset profile:** {rep['profile']}  ",
           f"**Rows analyzed:** {n:,} (from {rep['rows_in']:,} raw rows)", "",
           "## 1. Headline findings", "",
@@ -66,15 +66,15 @@ def build_memo(summary: dict, df: pd.DataFrame, hosts: pd.DataFrame) -> str:
           f"rare port < {t['RARE_PORT_SHARE'] * 100:.1f}% of flows, IQR k = {t['IQR_K']}.",
           "- Public datasets are lab-generated or dated, and their labels can be wrong.",
           "- A flag is a lead for a human analyst, never a verdict.", "",
-          "## 6. Responsible AI / risk check", "",
+          "## 6. Risks and safeguards", "",
           "| Topic | Note |", "|---|---|",
           "| False positives | Unusual but legitimate traffic (backups, scanners run by IT) will be flagged. Review before acting. |",
           "| Adversarial evasion | An attacker can slow or spread activity to stay under the thresholds. |",
           "| Consent | Use only data you own, are authorized to analyze, or that is published for research. |",
           "| Data lineage | Record source, license and download date in `docs/data_lineage.md`. |",
           "| Failure modes | Missing timestamps or IPs disable the scan and burst rules for those rows. |",
-          "| Human oversight | Every flagged item is reviewed by a person; nothing is blocked automatically. |", "",
-          "## 7. Recommended next steps", "",
+          "| Human review | An analyst reviews each flagged item; the pipeline does not block traffic. |", "",
+          "## 7. Next steps", "",
           "1. Re-run on a real dataset (for example CTU-13) and re-tune thresholds against false positives.",
           "2. Add a second dataset or time period and compare results (advanced extension).",
           "3. Hand the top-alert table to an analyst and record which flags were genuine.", ""]

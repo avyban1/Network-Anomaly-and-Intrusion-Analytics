@@ -1,6 +1,6 @@
 # Data lineage
 
-Record every dataset you use: where it came from, under what terms, and what you did to it. This is part of the project's responsible-AI check (consent and lineage).
+For each dataset, record where it came from, its terms of use and how you processed it. This helps others check that it was used appropriately and understand its history.
 
 | Field | Demo data (included) | Real dataset (fill in) |
 |---|---|---|

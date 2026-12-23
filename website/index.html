@@ -70,13 +70,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);fon
 <div class="hero">
   <span class="pill">Prototype · Brief P2-091 Data Profiler</span>
   <h1>Understand your network data before you trust it.</h1>
-  <p class="lead">A reproducible Python workflow that cleans network flow data, profiles what is missing or odd, and flags suspicious traffic such as port scans and traffic bursts, using rules a person can read and check. No black-box model.</p>
+  <p class="lead">A reproducible Python workflow for cleaning and inspecting network flow data. It reports missing or unusual values and flags possible port scans and traffic bursts with rules an analyst can review.</p>
   <div class="btns"><a class="btn p" href="https://github.com/avyban1/Network-Anomaly-and-Intrusion-Analytics">View on GitHub</a><a class="btn" href="#try">Try the rules</a></div>
 </div>
 
 <section id="what">
   <h2>What it does</h2>
-  <p class="sub">Built for security operations teams who need to know what is in their data, what is unusual, and what to look at first.</p>
+  <p class="sub">For security operations teams checking what their data contains, what looks unusual and where to start.</p>
   <div class="grid">
     <div class="card"><h3>Profile</h3><p>Column types, ranges, missing values and duplicates, plus an auto-built data dictionary.</p></div>
     <div class="card"><h3>Clean</h3><p>Fixes text-as-numbers, impossible ports, infinite values and mixed date formats. Every change is counted.</p></div>
@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);fon
 
 <section id="how">
   <h2>How it works</h2>
-  <p class="sub">Network data moves left to right. A person reviews the output; nothing is blocked automatically.</p>
+  <p class="sub">The workflow processes data in order. An analyst reviews the results; the pipeline does not block traffic.</p>
   <div class="flow">
     <span>Raw flows</span><i>→</i><span>Load</span><i>→</i><span>Profile</span><i>→</i><span>Clean</span><i>→</i><span>Features</span><i>→</i><span class="hl">Detect</span><i>→</i><span>Evaluate</span><i>→</i><span>Charts + alerts</span><i>→</i><span class="hl">Analyst review</span>
   </div>

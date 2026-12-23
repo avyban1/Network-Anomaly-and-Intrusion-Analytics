@@ -4,9 +4,9 @@
 ![Status](https://img.shields.io/badge/status-prototype%20(in%20progress)-orange)
 ![Use](https://img.shields.io/badge/use-authorized%20data%20only-green)
 
-A reproducible data workflow that helps security operations (SecOps) teams **understand their network data**: what is in it, what is missing, what looks unusual, and how far the data can be trusted.
+A reproducible workflow for security operations (SecOps) teams to inspect network data: see what it contains, find missing or unusual values, and understand its limits.
 
-The project follows the brief **P2-091 "Data Profiler"**: profile schema, missingness, outliers, trends and segments, and document data limitations, **without training a predictive model**. Suspicious traffic is flagged with transparent, explainable statistics and rules, and a human analyst always makes the final call.
+The project follows the **P2-091 "Data Profiler"** brief. It profiles schemas, missing values, outliers, trends and segments, and records data limitations without training a predictive model. Statistical checks and readable rules flag traffic for an analyst to review.
 
 ![Project brief](preview.webp)
 
@@ -46,7 +46,7 @@ The project follows the brief **P2-091 "Data Profiler"**: profile schema, missin
 | Outlier detection | Flags extreme values (for example, huge byte counts) using IQR / z-score rules |
 | Rule-based flags | Port-scan, traffic-burst and rare-port rules |
 | Trends and segments | Traffic over time, by protocol or port, by host, and by label where labels exist |
-| Charts and insight memo | 5 charts and a concise written summary of findings and limitations |
+| Charts and insight memo | 5 charts and a short summary of findings and limitations |
 
 ## How suspicious activity is identified
 
@@ -203,7 +203,7 @@ python -m pytest -q
 python -m src.pipeline
 ```
 
-This generates **synthetic** raw data with deliberate problems and an injected port scan and burst, then runs every step.
+This creates **synthetic** raw data with deliberate quality issues, a port scan and a traffic burst, then runs the full workflow.
 
 ### On a real dataset
 
@@ -230,10 +230,10 @@ jupyter lab notebooks/01_network_anomaly_analysis.ipynb
 | Evaluation summary | `reports/evaluation.txt` |
 | Run summary (all counts) | `reports/run_summary.json` |
 | 5 charts | `reports/figures/` |
-| Insight memo (auto-drafted) | `reports/insight_memo.md` |
+| Insight memo (generated from each run) | `reports/insight_memo.md` |
 | Run logs | `logs/runtime/` |
 
-The memo is auto-drafted from the run. Once you edit it by hand, delete the `AUTO-GENERATED` line at the top and the pipeline will write future drafts to `reports/insight_memo.auto.md` instead of overwriting your work.
+The pipeline writes the memo from each run. To keep your own edits, remove the `AUTO-GENERATED` line at the top; later runs will write to `reports/insight_memo.auto.md` instead.
 
 ### Logging and error handling
 
@@ -277,7 +277,7 @@ Based on the P2-091 brief.
 - [x] Evaluation (precision, recall, false-positive rate when labels exist)
 - [x] **5 charts**
 - [x] **One notebook** that runs top to bottom
-- [x] **Insight memo** (auto-drafted with caveats and the responsible-AI check)
+- [x] **Insight memo** (generated with caveats and a risk review)
 - [x] Unit and end-to-end tests
 - [ ] **Run on a real dataset** (for example CTU-13), tune thresholds, and finalize the memo by hand
 - [ ] Advanced extension: second dataset or time period, compared side by side
@@ -308,7 +308,7 @@ The project is judged against the brief's success metrics:
 
 - Use this project **only on data you own, have explicit permission to analyze, or that is published for research**.
 - Do not use it to monitor people's network traffic without authorization. Network data can expose personal information.
-- Keep a record of data consent, lineage and failure modes, and keep a human in the loop for every decision.
+- Record permission, data lineage and known failure modes. Have an analyst review every flag.
 - This repository is **defensive**: it analyzes and flags. It contains no attack tools or exploit code.
 - Never commit real logs, packet captures, IP inventories, credentials or API keys.
 

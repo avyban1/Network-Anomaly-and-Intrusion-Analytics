@@ -4,7 +4,7 @@
 
 > **Demo results on SYNTHETIC data.** The numbers below come from generated traffic with an
 > injected port scan and burst, so detection looks near-perfect. Re-run on a real dataset
-> (see README) and re-read every line before sharing.
+> (see README) and review the results before sharing them.
 
 **Data source:** SYNTHETIC demo data (generated)  
 **Dataset profile:** cic  
@@ -54,7 +54,7 @@
 - Public datasets are lab-generated or dated, and their labels can be wrong.
 - A flag is a lead for a human analyst, never a verdict.
 
-## 6. Responsible AI / risk check
+## 6. Risks and safeguards
 
 | Topic | Note |
 |---|---|
@@ -63,9 +63,9 @@
 | Consent | Use only data you own, are authorized to analyze, or that is published for research. |
 | Data lineage | Record source, license and download date in `docs/data_lineage.md`. |
 | Failure modes | Missing timestamps or IPs disable the scan and burst rules for those rows. |
-| Human oversight | Every flagged item is reviewed by a person; nothing is blocked automatically. |
+| Human review | An analyst reviews each flagged item; the pipeline does not block traffic. |
 
-## 7. Recommended next steps
+## 7. Next steps
 
 1. Re-run on a real dataset (for example CTU-13) and re-tune thresholds against false positives.
 2. Add a second dataset or time period and compare results (advanced extension).
