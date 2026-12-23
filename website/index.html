@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Network Anomaly and Intrusion Analytics</title>
+<meta name="claude:search" content="Project website for Network Anomaly and Intrusion Analytics, a student data-profiling workflow in Python that cleans network flow data and flags suspicious traffic such as port scans and bursts with explainable rules. Includes a rule explorer, demo results on synthetic data, datasets and setup steps. Similar to a security analytics portfolio or README site.">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--mut:#5b6678;--line:#e2e6ef;--acc:#2563eb;--acc2:#1e40af;--bad:#dc2626;--ok:#16a34a;--warn:#b45309;--warnbg:#fef3c7;--code:#0f172a;--codeink:#e2e8f0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#131a2e;--ink:#e8ecf5;--mut:#9aa6bd;--line:#26304a;--acc:#60a5fa;--acc2:#93c5fd;--bad:#f87171;--ok:#4ade80;--warn:#fcd34d;--warnbg:#3a2f0b;--code:#070b17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#131a2e;--ink:#e8ecf5;--mut:#9aa6bd;--line:#26304a;--acc:#60a5fa;--acc2:#93c5fd;--bad:#f87171;--ok:#4ade80;--warn:#fcd34d;--warnbg:#3a2f0b;--code:#070b17;color-scheme:dark}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto;font-size:15px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 36px}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc2);border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:99px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:16px 0 14px}
+.lead{font-size:19px;color:var(--mut);max-width:680px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+section{padding:40px 0}
+h2{font-size:28px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px;max-width:700px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.flow i{color:var(--mut);font-style:normal}
+.flow .hl{border-color:var(--acc);color:var(--acc2)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 18px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:26px}
+.stat small{color:var(--mut)}
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.track{background:var(--line);border-radius:99px;height:12px;overflow:hidden}
+.fill{height:100%;background:var(--acc);border-radius:99px}
+.fill.r{background:var(--bad)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.ex label{display:block;font-size:14px;margin:10px 0 2px}
+.ex input{width:100%;accent-color:var(--acc)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.tag.y{background:var(--bad);color:#fff}.tag.n{background:var(--line);color:var(--mut)}
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;margin:0}
+.cp{position:relative}.cp button{position:absolute;top:8px;right:8px;background:#1e293b;color:#e2e8f0;border:0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:110px 1fr 56px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><b>🛡️ Network Anomaly Analytics</b><a href="#what">What it does</a><a href="#how">How it works</a><a href="#try">Try the rules</a><a href="#results">Demo results</a><a href="#data">Datasets</a><a href="#start">Get started</a><a href="#ethics">Responsible use</a></nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+  <span class="pill">Prototype · Brief P2-091 Data Profiler</span>
+  <h1>Understand your network data before you trust it.</h1>
+  <p class="lead">A reproducible Python workflow that cleans network flow data, profiles what is missing or odd, and flags suspicious traffic such as port scans and traffic bursts, using rules a person can read and check. No black-box model.</p>
+  <div class="btns"><a class="btn p" href="https://github.com/avyban1/Network-Anomaly-and-Intrusion-Analytics">View on GitHub</a><a class="btn" href="#try">Try the rules</a></div>
+</div>
+
+<section id="what">
+  <h2>What it does</h2>
+  <p class="sub">Built for security operations teams who need to know what is in their data, what is unusual, and what to look at first.</p>
+  <div class="grid">
+    <div class="card"><h3>Profile</h3><p>Column types, ranges, missing values and duplicates, plus an auto-built data dictionary.</p></div>
+    <div class="card"><h3>Clean</h3><p>Fixes text-as-numbers, impossible ports, infinite values and mixed date formats. Every change is counted.</p></div>
+    <div class="card"><h3>Flag</h3><p>Statistical outliers and behavior rules: port scan, burst and rare port. Each flag says why.</p></div>
+    <div class="card"><h3>Report</h3><p>Five charts, an alert table and a short insight memo with limitations and a risk check.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="sub">Network data moves left to right. A person reviews the output; nothing is blocked automatically.</p>
+  <div class="flow">
+    <span>Raw flows</span><i>→</i><span>Load</span><i>→</i><span>Profile</span><i>→</i><span>Clean</span><i>→</i><span>Features</span><i>→</i><span class="hl">Detect</span><i>→</i><span>Evaluate</span><i>→</i><span>Charts + alerts</span><i>→</i><span class="hl">Analyst review</span>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>1 · Data quality</h3><p>Duplicates, impossible values, missing timestamps.</p></div>
+    <div class="card"><h3>2 · Statistical outliers</h3><p>A flow is unusual when its packet rate or size is far outside the typical range (IQR rule on a log scale).</p></div>
+    <div class="card"><h3>3 · Behavior rules</h3><p>One source hitting many ports in a minute (scan), sending very many flows (burst), or using a rarely seen port.</p></div>
+  </div>
+  <p class="sub" style="margin-top:14px">A flow is flagged only when at least two rules agree, which keeps single odd values from becoming alerts.</p>
+</section>
+
+<section id="try">
+  <h2>Try the rules</h2>
+  <p class="sub">Move the thresholds and watch which sources get flagged. Hosts are illustrative; the scanner and burster mirror the demo data, the backup server is hypothetical to show the false-positive trade-off.</p>
+  <div class="two">
+    <div class="card ex">
+      <label>Port-scan rule: distinct ports per minute ≥ <b id="v1">100</b></label><input id="s1" type="range" min="10" max="300" value="100">
+      <label>Burst rule: flows per minute ≥ <b id="v2">300</b></label><input id="s2" type="range" min="50" max="600" value="300">
+    </div>
+    <div class="card scroll"><table><thead><tr><th>Source</th><th>Ports/min</th><th>Flows/min</th><th>Verdict</th></tr></thead><tbody id="hosts"></tbody></table></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Demo results</h2>
+  <p class="warn"><b>Synthetic data, not real traffic.</b> The attacks were injected to be obvious, so the scores look near-perfect. They show the workflow runs end to end, not how it would perform on a real network.</p>
+  <div class="stats">
+    <div class="stat"><b>18,386</b><small>clean flows (from 19,996 raw)</small></div>
+    <div class="stat"><b>3,099</b><small>flows flagged</small></div>
+    <div class="stat"><b>0.996</b><small>precision</small></div>
+    <div class="stat"><b>0.999</b><small>recall</small></div>
+    <div class="stat"><b>0.09%</b><small>false-positive rate</small></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Flagged share by label</h3><div class="bars" style="margin-top:12px">
+      <div class="row"><span>Benign</span><div class="track"><div class="fill" style="width:.1%"></div></div><span>0.1%</span></div>
+      <div class="row"><span>Port scan</span><div class="track"><div class="fill r" style="width:99.8%"></div></div><span>99.8%</span></div>
+      <div class="row"><span>DoS burst</span><div class="track"><div class="fill r" style="width:99.9%"></div></div><span>99.9%</span></div></div></div>
+    <div class="card"><h3>Rules that fired</h3><div class="bars" style="margin-top:12px">
+      <div class="row"><span>Unusual total bytes</span><div class="track"><div class="fill" style="width:100%"></div></div><span>2,994</span></div>
+      <div class="row"><span>Packet rate</span><div class="track"><div class="fill" style="width:62%"></div></div><span>1,850</span></div>
+      <div class="row"><span>Burst</span><div class="track"><div class="fill" style="width:60%"></div></div><span>1,803</span></div>
+      <div class="row"><span>Rare port</span><div class="track"><div class="fill" style="width:41%"></div></div><span>1,229</span></div>
+      <div class="row"><span>Port scan</span><div class="track"><div class="fill" style="width:40%"></div></div><span>1,212</span></div></div></div>
+  </div>
+  <div class="card scroll" style="margin-top:14px"><h3>What cleaning changed</h3><table><tbody>
+    <tr><td>Exact duplicates removed</td><td>764</td><td>Rows dropped (missing port or duration)</td><td>846</td></tr>
+    <tr><td>Infinite values set to missing</td><td>197</td><td>Negative durations</td><td>159</td></tr>
+    <tr><td>Invalid ports (outside 0–65535)</td><td>100</td><td>Text such as “?” in numeric fields</td><td>141</td></tr></tbody></table></div>
+</section>
+
+<section id="data">
+  <h2>Datasets</h2>
+  <p class="sub">No dataset ships with the repo. Download one, check its license, and cite its paper. All are lab or university captures, not live company traffic.</p>
+  <div class="card scroll"><table><thead><tr><th>Dataset</th><th>What it is</th><th>Link</th></tr></thead><tbody>
+    <tr><td><b>CTU-13</b> (recommended)</td><td>Real botnet traffic mixed with normal and background traffic, manually labeled. CC-BY.</td><td><a href="https://stratosphereips.org/datasets-ctu13">stratosphereips.org</a></td></tr>
+    <tr><td>CIC-IDS2017</td><td>Benign and attack flows: scans, DoS, brute force, web attacks.</td><td><a href="https://www.unb.ca/cic/datasets/ids-2017.html">unb.ca/cic</a></td></tr>
+    <tr><td>UNSW-NB15</td><td>Real normal activity with synthetic attacks, nine attack families.</td><td><a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset">research.unsw.edu.au</a></td></tr></tbody></table></div>
+</section>
+
+<section id="start">
+  <h2>Get started</h2>
+  <p class="sub">Python 3.10 or newer. The demo runs on generated data, no download needed.</p>
+  <div class="two">
+    <div class="cp"><button data-c="a">Copy</button><pre id="a">git clone https://github.com/avyban1/Network-Anomaly-and-Intrusion-Analytics.git
+cd Network-Anomaly-and-Intrusion-Analytics
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m src.pipeline</pre></div>
+    <div class="cp"><button data-c="b">Copy</button><pre id="b"># on a real dataset
+python -m src.pipeline --input data/raw/YOUR_FILE.csv --nrows 100000
+
+# run the tests
+pip install -r requirements-dev.txt
+python -m pytest -q</pre></div>
+  </div>
+</section>
+
+<section id="ethics">
+  <h2>Responsible use</h2>
+  <div class="grid">
+    <div class="card"><h3>Authorized data only</h3><p>Use data you own, are permitted to analyze, or that is published for research.</p></div>
+    <div class="card"><h3>Flags are leads</h3><p>False positives are expected. A person decides what is a real incident.</p></div>
+    <div class="card"><h3>Evasion is possible</h3><p>A patient attacker can stay under the thresholds. This is a prototype, not an IDS or SIEM.</p></div>
+    <div class="card"><h3>Defensive only</h3><p>The project analyzes and flags. It contains no attack tools.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">MIT licensed · Built by <a href="https://github.com/avyban1">@avyban1</a> · Datasets belong to their authors; cite them if you use them.</div></footer>
+
+<script>
+(function(){
+  var H=[["10.66.6.4 (scanner)",157,157],["10.77.7.1 (burster)",1,369],["192.168.10.8 (workstation)",6,24],["192.168.10.31 (web client)",4,41],["backup-srv (hypothetical)",3,280]];
+  var s1=document.getElementById("s1"),s2=document.getElementById("s2"),tb=document.getElementById("hosts");
+  function draw(){
+    var a=+s1.value,b=+s2.value;
+    document.getElementById("v1").textContent=a;document.getElementById("v2").textContent=b;
+    tb.innerHTML=H.map(function(h){
+      var r=[];if(h[1]>=a)r.push("scan");if(h[2]>=b)r.push("burst");
+      var hit=r.length>0;
+      return "<tr><td>"+h[0]+"</td><td>"+h[1]+"</td><td>"+h[2]+"</td><td><span class=\"tag "+(hit?"y":"n")+"\">"+(hit?"flag: "+r.join("+"):"normal")+"</span></td></tr>";
+    }).join("");
+  }
+  s1.oninput=draw;s2.oninput=draw;draw();
+  document.querySelectorAll(".cp button").forEach(function(btn){
+    btn.onclick=function(){
+      var t=document.getElementById(btn.dataset.c).textContent;
+      try{navigator.clipboard.writeText(t).then(function(){btn.textContent="Copied"});}catch(e){btn.textContent="Select and copy"}
+      setTimeout(function(){btn.textContent="Copy"},1600);
+    };
+  });
+})();
+</script>
+</body>
+</html>
